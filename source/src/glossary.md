@@ -1,0 +1,68 @@
+---
+id: glossary
+title: Glossary
+kind: ref
+---
+- **ADS-B:** Automatic Dependent Surveillance-Broadcast, the aircraft position broadcast at 1090 MHz and 978 MHz. Part 107 drones may not transmit it (14 CFR 107.53).
+- **AGL:** above ground level.
+- **AMC:** adaptive modulation and coding; the radio picks a faster or more robust mode as SNR changes.
+- **AODV:** a reactive mesh routing protocol that finds routes when needed.
+- **ARQ:** automatic repeat request; resending lost packets.
+- **BATMAN:** a proactive mesh routing protocol used in community and drone meshes.
+- **Beamwidth:** the angle between the half-power (−3 dB) points of an antenna pattern.
+- **BVLOS:** beyond visual line of sight.
+- **C2 link:** command and control link between the pilot or ground station and the aircraft.
+- **Cavity filter:** a high-Q resonator filter used in duplexers.
+- **COFDM:** coded OFDM; OFDM with forward error correction, common in video links.
+- **Cone of silence:** the weak-signal zone below a drone whose antenna has a null straight down.
+- **CORES / FRN:** the FCC registration system and your FCC Registration Number.
+- **CP (circular polarization):** the electric field rotates; RHCP and LHCP do not mix.
+- **CSS:** chirp spread spectrum; the modulation used by LoRa.
+- **CTCSS / DCS:** sub-audible tones or codes used to open a repeater or a radio squelch.
+- **Cross-band repeater:** receives on one band and transmits on another, for example 2 m in and 70 cm out.
+- **dB, dBm, dBi, dBd:** a ratio; power relative to 1 mW; gain relative to an isotropic antenna; gain relative to a dipole.
+- **Desense:** loss of receiver sensitivity caused by a strong nearby signal or noise.
+- **Diversity:** using two or more antennas or receivers so one fade does not kill the link.
+- **DSSS:** direct sequence spread spectrum.
+- **Duplexer:** filter set that lets a transmitter and receiver share one antenna on close frequencies.
+- **EIRP / ERP:** effective isotropic radiated power; effective radiated power relative to a dipole.
+- **ELRS:** ExpressLRS, an open-source LoRa- and FLRC-based control link at 900 MHz and 2.4 GHz.
+- **FEC:** forward error correction; extra bits that let the receiver fix errors.
+- **FHSS:** frequency hopping spread spectrum.
+- **Fresnel zone:** the football-shaped region around the line of sight that must be mostly clear.
+- **FSPL:** free-space path loss.
+- **GCS:** ground control station.
+- **Ground plane:** the conducting surface (or radials) a monopole antenna needs.
+- **Handoff:** passing the repeater role from one drone to another without dropping the service.
+- **IMD:** intermodulation distortion; new frequencies made when two signals mix in a nonlinear part.
+- **Isolation:** how much signal from one antenna reaches another, in dB.
+- **Link margin:** received power minus sensitivity.
+- **LoRa:** a long-range chirp spread spectrum modulation.
+- **LQ:** link quality, the percentage of packets received (ELRS and Crossfire).
+- **MANET:** mobile ad hoc network; radios that route for each other with no fixed infrastructure.
+- **MAVLink:** the common drone telemetry and command protocol.
+- **Multipath:** copies of the signal arriving by different paths and adding or cancelling.
+- **NF (noise figure):** how much noise a receiver adds, in dB.
+- **Null:** a direction where an antenna barely radiates.
+- **OFDM:** orthogonal frequency division multiplexing; many slow subcarriers in parallel.
+- **OLSR:** optimized link state routing, a proactive mesh protocol.
+- **Offset:** the gap between a repeater's input and output frequencies (600 kHz on 2 m, 5 MHz on 70 cm in the US).
+- **Part 15, 88, 90, 97, 107, 108:** FCC unlicensed devices; FCC aircraft-band rules incl. 5030 to 5091 MHz; FCC land mobile; FCC amateur; FAA small UAS; FAA proposed BVLOS rule.
+- **Path loss exponent:** how fast loss grows with distance; 2 in free space, 3 to 4 in clutter.
+- **Polarization mismatch:** loss when antennas are not aligned; up to 20 dB or more for crossed linear.
+- **QAM / QPSK:** modulations that carry bits in amplitude and phase.
+- **Remote ID:** the FAA-required broadcast of drone ID and position (Part 89), using Bluetooth or Wi-Fi.
+- **Return loss:** how much power reflects back from a mismatch, in dB; higher is better.
+- **Rician / Rayleigh fading:** fading with a strong direct path / with no direct path.
+- **RSSI:** received signal strength indicator.
+- **Sensitivity:** the weakest signal a receiver can decode at a given data rate and error rate.
+- **SiK / RFD900:** common 900 MHz telemetry radios.
+- **Simplex / talkaround:** talking radio to radio on one frequency without the repeater.
+- **SNR:** signal-to-noise ratio.
+- **Split-site repeater:** receiver and transmitter in different places, linked by another path.
+- **SWR:** standing wave ratio, a measure of antenna match.
+- **TDD / FDD:** time division duplex; frequency division duplex.
+- **TDMA:** time division multiple access; nodes take turns in time slots.
+- **Tethered drone:** a drone powered through a cable from the ground, flying for hours.
+- **VNA:** vector network analyzer; measures antenna match and cable loss.
+- **wfb-ng:** an open-source Wi-Fi broadcast video and data link.

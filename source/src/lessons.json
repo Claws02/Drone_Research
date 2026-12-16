@@ -1,0 +1,294 @@
+[
+ {
+  "id": "linkbudget",
+  "module": "m04",
+  "day": "5",
+  "title": "The whole link, transmitter to receiver",
+  "scenes": [
+   {
+    "a": "dbstair",
+    "from": 0,
+    "to": 0.42,
+    "say": "A link budget is bookkeeping in decibels. Start with the radio's 20 dBm. Take off 2 dB for cable and connectors and add 3 dB of antenna gain. That 21 dBm is the EIRP, what actually leaves the antenna."
+   },
+   {
+    "a": "dbstair",
+    "from": 0.42,
+    "to": 1,
+    "say": "Now the big one. Free space over 2 kilometres at 2.4 gigahertz costs about 106 dB. Add the receive antenna, take off the receive cable, and the signal arrives near minus 84 dBm. The receiver needs minus 101, so the fade margin is about 17 dB."
+   },
+   {
+    "a": "fresnelfly",
+    "from": 0,
+    "to": 1,
+    "say": "Seeing the drone is not enough. Most of the energy travels in a football-shaped zone around the line of sight, the first Fresnel zone. Keep at least 60 percent of it clear. When a hill pokes into it, the extra loss climbs fast."
+   },
+   {
+    "a": "multipath",
+    "from": 0,
+    "to": 1,
+    "say": "Over open ground a second wave bounces off the ground. Close in, the two waves slide in and out of phase and cause deep nulls. Past the breakpoint they nearly cancel, so loss grows 12 dB per doubling of distance instead of 6. Higher antennas push the breakpoint out."
+   },
+   {
+    "a": "polrot",
+    "from": 0,
+    "to": 0.5,
+    "say": "Now roll the drone. Two linear antennas lose polarization as they rotate apart, 20 dB or more in a knife-edge bank. Circular antennas do not care about roll, which is why FPV video uses them. Circular to linear always costs about 3 dB."
+   },
+   {
+    "a": "superhet",
+    "from": 0,
+    "to": 1,
+    "say": "At the far end, the low-noise amplifier sets sensitivity, the mixer shifts everything to an intermediate frequency, and a sharp filter throws the neighbours away. Every dB you lost along the path comes straight out of the margin here."
+   }
+  ]
+ },
+ {
+  "id": "symbols",
+  "module": "m08",
+  "day": "8",
+  "title": "From bits to symbols: QAM and LoRa",
+  "scenes": [
+   {
+    "a": "qambuild",
+    "from": 0,
+    "to": 0.5,
+    "say": "Digital radios send symbols, not bits. BPSK uses two points, so one bit per symbol. QPSK uses four points for two bits. This link has 18 dB of signal to noise, so the noise clouds around each point stay far apart."
+   },
+   {
+    "a": "qambuild",
+    "from": 0.5,
+    "to": 1,
+    "say": "16-QAM carries four bits per symbol and needs about 17 dB. 64-QAM carries six bits but needs about 23. At 18 dB its clouds touch and the receiver starts guessing wrong. Every extra bit per symbol costs signal to noise."
+   },
+   {
+    "a": "chirp",
+    "from": 0,
+    "to": 0.55,
+    "say": "LoRa takes the opposite trade. It sends slow chirps that sweep across the channel. A run of identical rising chirps, the preamble, lets the receiver lock on even when the signal is below the noise."
+   },
+   {
+    "a": "chirp",
+    "from": 0.55,
+    "to": 1,
+    "say": "Two falling chirps mark where the data starts. Each data chirp begins at a different frequency and wraps round, and that starting point is the data. At spreading factor 7 there are 128 starting points, so 7 bits per chirp. Slow, but it reaches far."
+   }
+  ]
+ },
+ {
+  "id": "mcsfec",
+  "module": "m08",
+  "day": "8",
+  "title": "Why HD video drops before control",
+  "scenes": [
+   {
+    "a": "mcs",
+    "from": 0,
+    "to": 0.25,
+    "say": "Close in, the video link has more than 25 dB of signal to noise. It runs 64-QAM with a light five-sixths code, about 65 megabits per second in this example."
+   },
+   {
+    "a": "mcs",
+    "from": 0.25,
+    "to": 0.65,
+    "say": "As the drone flies out, the signal falls 6 dB each time the distance doubles. The radio steps down to 16-QAM with a rate one-half code. Throughput drops to about 26 megabits, but the picture stays clean. That is adaptive modulation and coding."
+   },
+   {
+    "a": "mcs",
+    "from": 0.65,
+    "to": 1,
+    "say": "Further out it drops to QPSK, then BPSK, then nothing. The control link uses a far narrower channel, so on the same path it keeps tens of dB of margin. Video degrades first, and control holds."
+   },
+   {
+    "a": "fec",
+    "from": 0,
+    "to": 0.49,
+    "say": "Errors arrive in bursts, because fades last a while. Without interleaving, one burst wipes several bits out of the same codeword. This code can fix one error per word, so codewords C and D are lost."
+   },
+   {
+    "a": "fec",
+    "from": 0.5,
+    "to": 1,
+    "say": "Interleaving sends one bit from each codeword in turn. The same burst now costs every codeword just one bit, and the code repairs them all. The price is a little extra delay, which is why low-latency FPV links interleave less."
+   }
+  ]
+ },
+ {
+  "id": "dodge",
+  "module": "m09",
+  "day": "9",
+  "title": "How drone radios dodge interference",
+  "scenes": [
+   {
+    "a": "fhss",
+    "from": 0,
+    "to": 0.25,
+    "say": "A hopping radio jumps to a new channel for every packet, in an order only it and its receiver know."
+   },
+   {
+    "a": "fhss",
+    "from": 0.25,
+    "to": 1,
+    "say": "A fixed transmitter now sits on two of the twelve channels. Only packets that land there are lost, four out of twenty-four. Retries and coding cover that, so control keeps going where a fixed-channel link would be cut."
+   },
+   {
+    "a": "ofdm",
+    "from": 0,
+    "to": 0.35,
+    "say": "Wide digital video links use OFDM. Instead of one fast carrier, they send many slow subcarriers side by side. Real links use hundreds; this picture shows 24."
+   },
+   {
+    "a": "ofdm",
+    "from": 0.35,
+    "to": 0.69,
+    "say": "A ground bounce cancels a narrow slice of the band. Only the few subcarriers under that notch fade. The rest arrive fine."
+   },
+   {
+    "a": "ofdm",
+    "from": 0.7,
+    "to": 1,
+    "say": "Forward error correction rebuilds the missing pieces from the bits on the healthy subcarriers, so the frame survives."
+   },
+   {
+    "a": "cprefix",
+    "from": 0,
+    "to": 1,
+    "say": "Each OFDM symbol also starts with a guard interval. An echo that arrives inside it, up to 0.8 microseconds, about 240 metres of extra path, does no harm. A later echo spills into the next symbol and causes errors."
+   }
+  ]
+ },
+ {
+  "id": "repeater",
+  "module": "m10",
+  "day": "10",
+  "title": "What a repeater really does",
+  "scenes": [
+   {
+    "a": "relayflow",
+    "from": 0,
+    "to": 0.5,
+    "say": "A one-radio relay must listen, then repeat, on the same channel. Every packet uses two time slots, so throughput halves, and every extra hop cuts it again."
+   },
+   {
+    "a": "relayflow",
+    "from": 0.5,
+    "to": 1,
+    "say": "Two radios on separate frequencies receive and send at the same time, so the full rate passes through. The catch is isolation: the relay's own transmitter must not deafen its own receiver."
+   },
+   {
+    "a": "isolation",
+    "from": 0,
+    "to": 0.35,
+    "say": "Take a 2 metre ham repeater putting out 5 watts, 37 dBm. Its receiver listens 600 kilohertz away, where the noise floor is about minus 127 dBm. That is a gap of 164 dB."
+   },
+   {
+    "a": "isolation",
+    "from": 0.35,
+    "to": 0.7,
+    "say": "Two leaks matter. Transmitter noise landing on the receive channel needs about 65 dB of isolation. The carrier itself needs about 77, or the receiver's front end desenses."
+   },
+   {
+    "a": "isolation",
+    "from": 0.7,
+    "to": 1,
+    "say": "A cavity duplexer gives 70 to 90 dB. Two antennas 2 metres apart on a drone give only about 28. That 50 dB gap is why airborne repeaters go cross-band, lower power, or split sites."
+   }
+  ]
+ },
+ {
+  "id": "climb",
+  "module": "m11",
+  "day": "11",
+  "title": "Putting the repeater in the sky",
+  "scenes": [
+   {
+    "a": "coverclimb",
+    "from": 0,
+    "to": 0.28,
+    "say": "Height buys radio horizon. At 10 metres the horizon to a handheld is about 18 kilometres. By 70 metres it reaches 40."
+   },
+   {
+    "a": "coverclimb",
+    "from": 0.28,
+    "to": 0.7,
+    "say": "Above that, the handheld radios' link budget sets coverage, not the horizon. Climbing further adds almost no range."
+   },
+   {
+    "a": "coverclimb",
+    "from": 0.7,
+    "to": 1,
+    "say": "It does widen the dead zone right under the drone, where the antenna's pattern has a null, and it costs battery. Fly the lowest height that clears the terrain and meets the link budget."
+   }
+  ]
+ },
+ {
+  "id": "mesh",
+  "module": "m12",
+  "day": "12",
+  "title": "Mesh: many drones, one network",
+  "scenes": [
+   {
+    "a": "meshheal",
+    "from": 0,
+    "to": 0.4,
+    "say": "In a mesh, every drone is also a router. Traffic from A to F takes the best path the nodes know: A, B, D, F."
+   },
+   {
+    "a": "meshheal",
+    "from": 0.4,
+    "to": 0.58,
+    "say": "Node D goes down. Its neighbours stop hearing it and swap route updates to find another way."
+   },
+   {
+    "a": "meshheal",
+    "from": 0.58,
+    "to": 1,
+    "say": "Traffic now flows A, C, E, F. Nobody changed a setting, but there was a gap while the routes re-formed."
+   },
+   {
+    "a": "hops",
+    "from": 0,
+    "to": 0.6,
+    "say": "Hops cost throughput. On one shared channel a node cannot send and receive at once, and neighbours share airtime. One hop delivers the full 20 megabits, two hops about half, three hops about a third."
+   },
+   {
+    "a": "hops",
+    "from": 0.6,
+    "to": 1,
+    "say": "On a long chain, nodes far enough apart can reuse the channel, so it levels off near a third of one hop, before overhead. Use the fewest hops that give line of sight, and a second band for the backbone when you can."
+   }
+  ]
+ },
+ {
+  "id": "jamming",
+  "module": "m13",
+  "day": "12",
+  "title": "Jamming and the J/S ratio",
+  "scenes": [
+   {
+    "a": "jam",
+    "from": 0,
+    "to": 0.4,
+    "say": "Treat interference as extra noise. Your drone hears your ground station and an unwanted transmitter 5 kilometres away. The link holds while your signal, plus processing gain, beats the interference by the signal to noise the modem needs."
+   },
+   {
+    "a": "jam",
+    "from": 0.4,
+    "to": 0.7,
+    "say": "Fly out and your signal falls, while the interference stays put. With 10 dB of processing gain, this link fails past about 6 kilometres."
+   },
+   {
+    "a": "jam",
+    "from": 0.7,
+    "to": 1,
+    "say": "Add a 10 dB directional antenna at the ground, pointed at your drone. Every 6 dB doubles the distance in free space, so the same link now holds to about 20 kilometres."
+   },
+   {
+    "a": "fhss",
+    "from": 0.25,
+    "to": 1,
+    "say": "Hopping is the other defence. A jammer that covers a few channels only takes the packets that land on them."
+   }
+  ]
+ }
+]
